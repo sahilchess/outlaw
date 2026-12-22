@@ -1,47 +1,58 @@
-# go kart research
+# rc car research
 
-## drive
-* **direct chain with centrifugal clutch:** clutch engages as revs rise. simple and cheap.
-* **torque converter:** belt and pulleys that change ratio. better hill starts, costs more.
-* **belt with idler clutch:** tightening the belt engages drive. quiet but it can slip.
-* **manual gearbox:** motorcycle style gears. fast and complex.
-* **electric:** motor and controller, often with no clutch.
+numbers marked "estimate" are math, not measurements. test before trusting them.
 
-## rear axle
-* **live axle:** both wheels locked to one shaft. simple, but the tires scrub in turns.
-* **one wheel drive:** turns easier, less grip.
-* **differential:** wheels spin at different speeds. heavier and pricier.
+## what the blot board can do
+
+read from the [schematic and firmware](https://github.com/hackclub/blot/tree/main/hardware/motor-control-board)
+
+* 2 a4988 stepper drivers, fixed at 1/16 microsteps, so 3200 steps per turn
+* 1 servo header
+* 5 free pins on a 7 pin header, next to 5v and ground
+* 9v from the power board goes only to the motors. 5v comes only from the xiao's usb. that's why the car needs a regulator
+* the power board asks for 9v at 1a, so about 9w for the whole car
+
+## motors
+
+* **the blot's steppers:** free, strong at low speed, easy to control exactly. heavy and slow.
+* **geared dc motors:** faster and lighter, but need different drivers. a reason to do a pcb later.
+
+steppers lose strength as they speed up, and 9v is low for them. about 3 turns per second is a sensible first target (estimate):
+
+$$v = \pi \times 0.09 \times 3 \approx 0.85 \text{ m/s} \approx 1.9 \text{ mph}$$
+
+that's walking pace. it's a crawler, not a racer.
+
+at 3200 steps per turn that is 9600 steps per second for each motor, so use a library that makes steps in hardware, like [FastAccelStepper](https://github.com/gin66/FastAccelStepper).
+
+always ramp the speed up. a stepper asked to jump to full speed just buzzes.
 
 ## steering
-* **direct linkage:** column arm pushes two tie rods. light and common.
-* **rack and pinion:** precise, more parts.
-* **chain or cable:** flexible layout but can develop slack.
 
-with Ackermann geometry the inner wheel turns more than the outer:
+* **servo on the front wheels:** steers like a real car and uses the blot's servo. picked this.
+* **tank steering:** run the back wheels at different speeds with a caster in front. fewer parts, so it's the backup if the front end fights me.
 
-$$\cot\delta_o - \cot\delta_i = \frac{W}{L}$$
+each back wheel has its own motor, so code has to slow the inside wheel in a turn. with wheelbase $L$, track width $W$ and steering angle $\delta$:
 
-## brakes
-* **disc:** strongest and easy to service.
-* **drum:** enclosed, can fade when hot.
-* **band:** cheap and weak.
+$$R = \frac{L}{\tan\delta} \qquad \frac{v_{out}}{v_{in}} = \frac{R + W/2}{R - W/2}$$
 
-## frame and suspension
-* **ladder frame:** two rails with crossmembers. easiest to weld.
-* **tube cage:** adds rollover protection and weight.
-* **no suspension:** frame flex and tires absorb bumps.
-* **swing arm or wishbones:** better off road, much more work.
+with $L = 245$ mm, $W = 135$ mm and $\delta = 25°$, the radius is about 525 mm and the outside wheel turns about 1.3 times faster.
 
-## simple design
-ladder frame, live rear axle, centrifugal clutch, direct steering, one rear disc, no suspension
+## power
 
-![top view](images/design.svg)
+* **usb-c power bank:** the blot power board already talks to it, and it has its own protection. picked this.
+* **3s lipo:** lighter and more punch, but needs a proper charger, a fuse and low voltage cutoff.
+* **2s lipo:** 7.4v is under the drivers' 8v minimum, so no.
 
-* wheelbase $L = 1.1$ m and track width $W = 0.8$ m
-* 35° inner steering angle gives about 25° outer
-* 12 tooth clutch and 60 tooth sprocket, a $5:1$ ratio
-* 11 inch rear tires at 3600 rpm give about 24 mph
+## radio
 
-$$v = \frac{3600}{5} \times \pi \times 11 \times \frac{60}{63360} \approx 23.6 \text{ mph}$$
+* **xiao esp32s3:** plugs into the blot board, and a phone is the remote. picked this.
+* **xiao esp32c3:** cheaper and also fits, but two of the motor pins double as boot pins.
+* **rc transmitter and receiver:** best feel and range, costs more.
 
-adjust dimensions to fit the driver before cutting steel
+## rough size
+
+* about 340mm long, 155mm wide
+* 90mm wheels put the axles 45mm up, which leaves 24mm below the motors. indoor floors and pavement only
+
+check these in cad before printing anything

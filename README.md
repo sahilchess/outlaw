@@ -1,80 +1,123 @@
-# go kart: my custom petrol build
+# outlaw: my rc car made from a blot
 
-a petrol go kart with a welded steel frame, a 212cc engine and rear disc braking
+a small phone controlled rc car built out of parts from a [hack club blot](https://github.com/hackclub/blot/blob/main/docs/assembly/ASSEMBLY.md), a drawing machine kit
 
-the frame gets welded and anything i might need to remove, adjust or replace gets bolted on. brakes and a kill switch come before speed.
+two stepper motors drive the back wheels, the servo steers the front, and the aluminum extrusions are the frame.
 
-## parts list
+![top view](images/design.svg)
 
-cheapest new parts that are still decent. all US sellers, prices checked december 2026 and they change, so check before buying. kart parts are imperial (1" axle, 5/8" spindles), so the hardware is SAE too.
+## do i need to design a pcb?
 
-### engine and drive
+not to get it driving. the blot control board already runs two stepper motors and a servo, which is everything this car has. two things are missing:
 
-| item | buy | cost | check before buying |
+| missing | why | fix without a pcb |
+|---|---|---|
+| radio | the blot's xiao rp2040 has no wifi or bluetooth | swap in a xiao esp32s3. same shape, same pin positions |
+| 5v on battery | the board only gets 5v from the xiao's usb cable | a small 9v to 5v regulator plugged into the spare header |
+
+a custom pcb is version 2: one board with the regulator built in and room for lights and sensors. plan is [below](#version-2-my-own-pcb).
+
+## what i already have
+
+full list with what each part does is in [parts.md](parts.md). these are the ones the car can't run without, so check them first:
+
+- [ ] 2 stepper motors and their cables
+- [ ] control board
+- [ ] power board (the small one with usb-c)
+- [ ] 2 a4988 motor drivers (red boards)
+- [ ] servo with its arm
+- [ ] 2 aluminum extrusions, 250mm
+- [ ] usb-c to usb-c cable
+
+one full set is enough. i have two blots, so the second only has to fill gaps.
+
+## what to buy
+
+prices checked december 2026, before shipping
+
+| part | link | cost | why |
 |---|---|---|---|
-| 212cc engine | [Predator 212, Harbor Freight item 69730](https://www.harborfreight.com/catalogsearch/result?q=predator%20212) | $120 | ~$150 full price, wait for a coupon. 3/4" shaft |
-| centrifugal clutch | [Max-Torque 12T, 3/4" bore, #35](https://www.gopowersports.com/12t-max-torque-centrifugal-clutch-3-4-bore-35/) | $43.95 | generic ones are ~$29 but wear out faster |
-| #35 chain, 10 ft | [Monster Scooter Parts](https://monsterscooterparts.com/products/35oploch10fe) | $23.99 | you need ~5 ft, the rest is spare |
-| 1" live axle, 36" | [GoPowerSports AZ1401](https://www.gopowersports.com/axle-1-diameter/) | $52.95 | pick 36" in the length dropdown |
-| axle bearings and hangers | [3 hole 1" bearing kit](https://www.gopowersports.com/3-hole-1-axle-bearing-kit/) | $26.95 | 2 bearings, flanges, weld-on hangers |
-| sprocket hub | [1" sprocket carrier](https://www.gopowersports.com/1-sprocket-carrier-sprocket-hub/) | $26.95 | |
-| 60T sprocket | [#35 split sprocket](https://www.gopowersports.com/split-sprockets-35/) | $16.00 | choose 60T. 12T to 60T is 5:1 |
-| 2 rear wheel hubs | [1" live axle hub](https://www.gopowersports.com/1-hub-dual-mount-silver-live-axle-type/) x2 | $33.90 | 2.5" bolt circle. no returns, so match them to the rear wheels first |
+| xiao esp32s3, pre-soldered | [seeed](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Pre-Soldered-p-6334.html) | $8.49 | the radio. get the pre-soldered one so it plugs straight in. comes with an antenna |
+| 5v 1a regulator | [pololu 2831](https://www.pololu.com/product/2831) | $13.95 | powers the xiao and servo from the battery |
+| 5mm wheel hubs, m3, pair | [pololu 1998](https://www.pololu.com/product/1998) | $11.49 | clamps the back wheels to the motor shafts |
+| 90mm wheels, 2 pairs | [pololu 1435](https://www.pololu.com/product/1435) | $18.98 | or 3d print them and skip this. don't go smaller, see [wheel size](#wheel-size) |
+| 4 m3x10 screws | any hardware shop | ~$1 | wheels to hubs. the blot's 8 all go on the motors |
+| 1n5817 diode | any electronics shop | ~$1 | protects the xiao when usb is plugged in too |
+| usb-c power bank | any with **9v** pd output, 20w or more | ~$25 | the battery. skip if i already own one |
+| **total** | | **~$80** | ~$36 if i print the wheels and own a power bank |
 
-### stopping
+the power bank has to list 9v on its usb-c port. the motor drivers need at least 8v, so a 5v only one won't work.
 
-| item | buy | cost | check before buying |
-|---|---|---|---|
-| brake disc and caliper | [mechanical disc kit](https://www.gopowersports.com/go-kart-mechanical-brake-disc-kit-9511-9598-th1000) | $65.95 | 6" disc, 1" bore, mounts straight on the axle |
-| brake pedal | [universal brake pedal AZ1806](https://www.gopowersports.com/carter-universal-brake-pedal/) | $12.05 | |
-| brake rod | [5/16 tie rod kit](https://gokartsusa.biz/collections/az/products/gokart-tie-rod-kits-tubular) | $22.00 | used as a push rod from pedal to caliper |
-| kill switch | [push button AZ1721B](https://www.gopowersports.com/kill-push-button/) | $7.48 | clamps on 1" tube, grounds the engine's kill wire |
+## what to 3d print
 
-### frame and steering
+- 2 motor brackets. this is the [blot leg](https://github.com/hackclub/blot/blob/main/hardware/mechanical/blot-v6/2x_Legs.stl) with the feet cut off. nothing on it can hang lower than the motor
+- front plate that holds the servo
+- 2 steering knuckles and the rod that joins them
+- 2 front wheel hubs that hold the bearings
+- deck for the power bank. the control board uses the blot's own pcb mount
 
-| item | buy | cost | check before buying |
-|---|---|---|---|
-| steel tube, 48 ft | [1" square 16ga, 2 x 24 ft sticks](https://www.steelsupplylp.com/sku/103777) | $75 | ships by freight. a local steel yard is often cheaper, ask for 1" 16ga mild steel |
-| front spindles | [spindle and bracket set, both sides](https://www.gopowersports.com/spindle-and-bracket-set/) | $62.65 | 5/8" axles, weld-on brackets |
-| steering shaft | [28" shaft kit with pitman arm](https://www.gopowersports.com/steering-shaft-kit/) | $45.05 | add a 1/2-20 castle nut |
-| steering wheel | [10" wheel](https://www.gopowersports.com/steering-wheel/) + [splined hub](https://www.gopowersports.com/steering-hub-splined-shaft-component/) | $42.85 | |
-| 2 tie rods | [5/16 tubular tie rod kit](https://gokartsusa.biz/collections/az/products/gokart-tie-rod-kits-tubular) x2 | $44.00 | pick the length after the frame is built |
-| throttle pedal and cable | [pedal AZ1811](https://www.gopowersports.com/carter-universal-throttle-pedal/) + [58" cable](https://www.gopowersports.com/universal-throttle-cable-58-long/) | $20.80 | may need a small bracket at the engine |
-| seat | [low back plastic seat](https://monsterscooterparts.com/products/low-back-seat-for-go-karts-drift-trikes) | $42.99 | was backordered, or make one (see below) |
+## wheel size
 
-### wheels
+![side view](images/side.svg)
 
-| item | buy | cost | check before buying |
-|---|---|---|---|
-| 2 front wheels | [4.10x3.50-5 floater, 5/8" bearings](https://www.gopowersports.com/4-10x3-50-5-slick-tire-floater-wheel-assembly-5-8-bearings/) x2 | $119.90 | bearings fitted, slides onto the 5/8" spindles |
-| 2 rear wheels | [VEVOR 11x6-5 pair](https://vevor.com/go-kart-wheels-c_11641/vevor-go-kart-tires-and-rims-11x6-5-go-kart-wheels-2-pack-rear-wheels-aluminum-alloy-rims-and-rubber-tires-hub-rim-fit-bolt-pattern-1-57-inch-with-3-bolt-holes-replacement-pneumatic-tire-p_010945098086) | $91.90 | **not a sure fit.** 3 bolts on a 58mm circle, which doesn't match the 2.5" hubs. measure, ask the seller, or buy wheels and hubs that are sold together |
+the wheel has to be taller than whatever holds the motor, or the car sits on its belly.
 
-### hardware, paint and safety
+* **blot leg as it is:** its feet reach 73mm below the motor shaft. wheels would have to be bigger than 146mm, so it can't be used uncut
+* **feet cut off:** the lowest thing is the motor, 21mm below the shaft. a 90mm wheel leaves 24mm of clearance
 
-| item | buy | cost | check before buying |
-|---|---|---|---|
-| grade 8 bolts | [425 pc grade 8 nut and bolt kit](https://homedepot.com/p/425-Piece-Grade-8-Coarse-Thread-Nut-and-Bolt-Kit-SMPL8/334467958) | $30.91 | |
-| nyloc nuts | [150 pc nylon locknut set](https://www.harborfreight.com/150-piece-nylon-locknut-set-67612.html) | $11.99 | use all-metal lock nuts near the engine and exhaust |
-| split pins | [144 pc cotter pin set](https://www.harborfreight.com/144-piece-extra-long-cotter-pin-assortment-67564.html) | $7.99 | |
-| castle nuts | [5/8-18 castle nut](https://www.homedepot.com/p/Hillman-5-8-18-Fine-Thread-Castle-Nut-880635/202242401) and a 1/2-20, single nuts | ~$5 | buy once you know the spindle and steering threads |
-| primer, 2 cans | [Rust-Oleum rusty metal primer](https://www.walmart.com/ip/17011191) | $12.94 | |
-| paint, 2 cans | [Rust-Oleum gloss black](https://homedepot.com/p/202315069) | $13.96 | |
-| helmet | [FUEL full face, DOT](https://www.walmart.com/ip/FUEL-Adult-Full-Face-Motorcycle-Helmet-DOT-Approved-Gloss-Black-Large/20890185) | $79.00 | new only, never second hand |
-| gloves | [HARDY mechanics gloves](https://www.harborfreight.com/professional-mechanics-gloves-large-56249.html) | $9.99 | |
+## wiring
 
-**total: about $1,170**
+![wiring](images/wiring.svg)
 
-not included: welder, welding supplies, fuel, tax and shipping
+| from | to |
+|---|---|
+| power bank usb-c | power board usb-c |
+| left motor | CN1 |
+| right motor | CN2 |
+| servo | 3 pin header, brown wire on the GND side |
+| regulator VIN and GND | + and - pads of C1 (after the power switch, so the switch turns everything off) |
+| regulator VOUT, through the diode | +5V on the spare 7 pin header (H4). stripe on the diode faces the header |
+| regulator GND | GND on the same header |
 
-### ways to cut it further
+pins, taken from the blot firmware:
 
-* **seat:** plywood with foam, bolted to the frame tabs. about $10, saves ~$33
-* **helmet:** use a full face motorcycle helmet you already own. saves $79
-* **engine:** only buy the Predator with a coupon
-* **steel:** price a local steel yard before ordering online, it skips the freight
+| xiao pin | job | on the esp32s3 |
+|---|---|---|
+| D1 | motors on or off (low is on) | gpio 2 |
+| D10, D9 | CN1 motor step, direction | gpio 9, 8 |
+| D8, D7 | CN2 motor step, direction | gpio 7, 44 |
+| D6 | servo | gpio 43 |
+| D0, D2, D3, D4, D5 | free, on H4 | gpio 1, 3, 4, 5, 6 |
 
-never go cheap on the brakes, spindles, kill switch or helmet
+## build order
 
-## safety
+1. **test the electronics on the desk.** use the blot as it is, with its own xiao and firmware. both motors and the servo should move.
+2. **swap the xiao** for the esp32s3 and drive the motors from a phone, still on usb power.
+3. **add the regulator** with the xiao unplugged. measure 5v on H4 before plugging the xiao back in.
+4. **build the frame.** extrusions, brackets, motors, deck.
+5. **add the steering.** center the servo in code before screwing the arm on.
+6. **drive it with the wheels off the ground,** then on the floor.
 
-test the brakes at walking pace first. wear the helmet. ride only on private land, a track or somewhere you have permission to use.
+## don't break it
+
+* never plug in or unplug a motor while the power is on. it can kill the driver
+* switch the car's power off before plugging a usb cable into the xiao, so two 5v supplies never fight
+* the car should stop by itself if the phone disconnects
+* the servo might twitch when it turns on, because its pin is also the esp32s3's boot message pin. keep fingers clear
+
+## version 2: my own pcb
+
+design this after version 1 drives, when i know what i actually want on it.
+
+* same size (50 x 70mm) and hole positions as the blot board, so it fits the same mount
+* sockets for the same xiao and a4988 boards, so nothing gets wasted
+* 5v regulator and diode built in
+* battery voltage on a free pin
+* headers for headlights, brake lights and a distance sensor
+* screw terminal for power, so it can use a different battery later
+
+## status
+
+planning. nothing is built or tested yet.
+
+the petrol go kart this repo used to be is still in the git history.
