@@ -19,7 +19,7 @@ read from the [schematic and firmware](https://github.com/hackclub/blot/tree/mai
 
 steppers lose strength as they speed up, and 9v is low for them. about 3 turns per second is a sensible first target (estimate):
 
-$$v = \pi \times 0.09 \times 3 \approx 0.85 \text{ m/s} \approx 1.9 \text{ mph}$$
+$$v = \pi \times 0.12 \times 3 \approx 1.1 \text{ m/s} \approx 2.5 \text{ mph}$$
 
 that's walking pace. it's a crawler, not a racer.
 
@@ -46,13 +46,13 @@ with $L = 245$ mm, $W = 135$ mm and $\delta = 25°$, the radius is about 525 mm 
 
 ## radio
 
-* **xiao esp32s3:** plugs into the blot board, and a phone is the remote. picked this.
-* **xiao esp32c3:** cheaper and also fits, but two of the motor pins double as boot pins.
+* **esp32 devkit v1:** i already have it. wifi and bluetooth, and a phone is the remote. too big for the xiao's socket, so it uses jumper wires. picked this.
+* **xiao esp32s3:** $8.49 and plugs straight in. the fallback if the wires get annoying.
 * **rc transmitter and receiver:** best feel and range, costs more.
 
 ## rough size
 
-* about 340mm long, 155mm wide
-* 90mm wheels put the axles 45mm up, which leaves 24mm below the motors. indoor floors and pavement only
+* about 365mm long. about 200mm wide at the front, 155mm at the back
+* 120mm wheels put the axles 60mm up, which leaves 39mm below the motors. they are a third faster than 90mm ones but push 25% less. indoor floors and pavement only
 
 check these in cad before printing anything

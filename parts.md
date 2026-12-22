@@ -35,7 +35,7 @@ from the [blot assembly guide](https://github.com/hackclub/blot/blob/main/docs/a
 
 | part | could be |
 |---|---|
-| xiao rp2040 | desk testing, then the brain of a handheld controller |
+| xiao rp2040 | testing the blot board on the desk |
 | carriage plate, 1/8 in aluminum | front bumper or skid plate |
 | v-wheels | wheelie bar |
 | rubber feet | bumpers |

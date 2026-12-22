@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420"><rect width="760" height="420" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 760 455"><rect y="-5" width="760" height="455" fill="white"/>
 <rect x="120" y="118" width="450" height="36" rx="4" fill="#c9ced4" stroke="#222" stroke-width="1.5"/>
 <rect x="120" y="266" width="450" height="36" rx="4" fill="#c9ced4" stroke="#222" stroke-width="1.5"/>
 <rect x="130" y="150" width="62" height="120" rx="4" fill="#8fb3e0" stroke="#222" stroke-width="1.5"/>
@@ -6,13 +6,13 @@
 <text x="161" y="190" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">plate</text>
 <rect x="143" y="198" width="36" height="40" rx="4" fill="#2f6fbf" stroke="#222" stroke-width="1.5"/>
 <text x="161" y="223" font-family="sans-serif" font-size="12" text-anchor="middle" fill="white" font-weight="normal">servo</text>
-<path d="M161 92V150 M161 270V328" stroke="#222" stroke-width="4"/>
-<path d="M201 90V330 M179 218H201" stroke="#2f6fbf" stroke-width="4" fill="none"/>
-<rect x="80" y="66" width="162" height="26" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
-<rect x="80" y="328" width="162" height="26" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
+<path d="M161 64V150 M161 270V356" stroke="#222" stroke-width="4"/>
+<path d="M201 64V356 M179 218H201" stroke="#2f6fbf" stroke-width="4" fill="none"/>
+<rect x="53" y="28" width="216" height="36" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
+<rect x="53" y="356" width="216" height="36" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
 <rect x="215" y="160" width="135" height="100" rx="4" fill="#7fbf8a" stroke="#222" stroke-width="1.5"/>
 <text x="282" y="200" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">control board</text>
-<text x="282" y="220" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">+ xiao esp32s3</text>
+<text x="282" y="220" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">+ esp32</text>
 <rect x="365" y="160" width="170" height="100" rx="4" fill="#f0c36b" stroke="#222" stroke-width="1.5"/>
 <text x="450" y="206" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="normal">power bank</text>
 <text x="450" y="224" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">on the deck</text>
@@ -23,18 +23,18 @@
 <rect x="560" y="110" width="86" height="12" rx="2" fill="#8fb3e0" stroke="#222" stroke-width="1.5"/>
 <rect x="560" y="298" width="86" height="12" rx="2" fill="#8fb3e0" stroke="#222" stroke-width="1.5"/>
 <path d="M603 110V76 M603 310V344" stroke="#222" stroke-width="5"/>
-<rect x="522" y="66" width="162" height="26" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
-<rect x="522" y="328" width="162" height="26" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
-<text x="161" y="52" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="normal">front wheels steer</text>
-<text x="603" y="52" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="normal">back wheels drive</text>
+<rect x="495" y="56" width="216" height="36" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
+<rect x="495" y="328" width="216" height="36" rx="8" fill="#333" stroke="#222" stroke-width="1.5"/>
+<text x="161" y="16" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="normal">front wheels steer</text>
+<text x="603" y="44" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="normal">back wheels drive</text>
 <text x="215" y="108" font-family="sans-serif" font-size="13" text-anchor="start" fill="#2f6fbf" font-weight="normal">steering rod</text>
 <text x="435" y="108" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">extrusion rail, 250mm</text>
 <text x="435" y="326" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">extrusion rail</text>
-<rect x="120" y="380" width="14" height="14" rx="2" fill="#8fb3e0" stroke="#222" stroke-width="1.5"/>
-<text x="140" y="392" font-family="sans-serif" font-size="13" text-anchor="start" fill="#222" font-weight="normal">3d printed</text>
-<rect x="230" y="380" width="14" height="14" rx="2" fill="#c9ced4" stroke="#222" stroke-width="1.5"/>
-<text x="250" y="392" font-family="sans-serif" font-size="13" text-anchor="start" fill="#222" font-weight="normal">from the blot (also motors, servo, board)</text>
-<text x="640" y="392" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#666" font-weight="normal">not to scale</text>
+<rect x="120" y="418" width="14" height="14" rx="2" fill="#8fb3e0" stroke="#222" stroke-width="1.5"/>
+<text x="140" y="430" font-family="sans-serif" font-size="13" text-anchor="start" fill="#222" font-weight="normal">3d printed</text>
+<rect x="230" y="418" width="14" height="14" rx="2" fill="#c9ced4" stroke="#222" stroke-width="1.5"/>
+<text x="250" y="430" font-family="sans-serif" font-size="13" text-anchor="start" fill="#222" font-weight="normal">from the blot (also motors, servo, board)</text>
+<text x="640" y="430" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#666" font-weight="normal">not to scale</text>
 <text x="60" y="204" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">front</text>
 <path d="M85 215H35l12-7M35 215l12 7" stroke="#222" stroke-width="2" fill="none"/>
 </svg>
